@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note ME | Simple Notes</title>
+    <link rel="stylesheet" href="note_me_style.css">
+</head>
+<body>
+    <div class="top-controls">
+        <button id="exportExcelBtn" class="lang-toggle" style="background: #4CAF50;">📊 Export</button>
+        <button id="importExcelBtn" class="lang-toggle" style="background: #2196F3;">📂 Import</button>
+        <button id="urduToggle" class="lang-toggle">اردو (Urdu)</button>
+        <button id="themeBtn" class="theme-toggle">🌙 Dark Mode</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 id="mainTitle">Note ME</h1>
+            <p id="subTitle">"Simple Notes. Swift Action."</p>
+        </header>
+
+        <section class="input-area">
+            <input type="text" id="taskTitle" placeholder="Enter Title...">
+            
+            <div class="toolbar">
+                <button onclick="format('bold')" title="Bold"><b>B</b></button>
+                <button onclick="format('italic')" title="Italic"><i>I</i></button>
+                <button onclick="format('underline')" title="Underline"><u>U</u></button>
+                <button onclick="format('insertUnorderedList')" title="Bullets">• Bullets</button>
+                <button onclick="format('justifyLeft')" title="Left">⬅️</button>
+                <button onclick="format('justifyCenter')" title="Center">⬌</button>
+                <button onclick="format('justifyRight')" title="Right">➡️</button>
+                <select id="fontPicker" onchange="changeFont(this.value)">
+                    <option value="Arial">Arial</option>
+                    <option value="Verdana">Verdana</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Courier New">Courier New</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Impact">Impact</option>
+                    <option value="Comic Sans MS">Comic Sans MS</option>
+                    <option value="Garamond">Garamond</option>
+                    <option value="Century Gothic">Century Gothic</option>
+                    <option value="Segoe UI">Segoe UI</option>
+                    <option value="Tahoma">Tahoma</option>
+                    <option value="Calibri">Calibri</option>
+                </select>
+            </div>
+            
+            <div id="taskContent" contenteditable="true" data-placeholder="Write your task details here..."></div>
+            <button id="addBtn">Add Task</button>
+        </section>
+
+        <div id="taskList"></div>
+    </div>
+
+    <div id="dictionaryArea" class="dict-container" style="display:none;">
+        <div class="dict-content">
+            <span id="closeDict" style="float:right; cursor:pointer; font-size: 24px;">&times;</span>
+            <h4 id="dictWord"></h4>
+            <p id="dictDefinition"></p>
+            <hr id="dictDivider" style="margin: 10px 0; border: 0; border-top: 1px solid var(--border-color);">
+            <p id="dictUrdu" dir="rtl"></p>
+        </div>
+    </div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="fileInput" accept=".json,.xlsx" style="display:none;">
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+    <script src="note_me_script.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+:root {
+  --bg-color: #f5f5f5;
+  --card-bg: #ffffff;
+  --text-main: #212121;
+  --accent: #6200ee;
+  --success: #03dac6;
+  --danger: #b00020;
+  --toolbar-btn: #e0e0e0;
+  --border-color: #dddddd;
+}
+
+body.dark-mode {
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --text-main: #e0e0e0;
+  --accent: #bb86fc;
+  --success: #03dac6;
+  --danger: #cf6679;
+  --toolbar-btn: #333;
+  --border-color: #333;
+}
+
+body.urdu-mode {
+  direction: rtl;
+  text-align: right;
+}
+
+body.urdu-mode .toolbar { direction: ltr; justify-content: flex-end; }
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  padding: 80px 20px 20px;
+  transition: background-color 0.3s ease;
+}
+
+.top-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.theme-toggle, .lang-toggle {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover, .lang-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.container { width: 100%; max-width: 600px; }
+
+.input-area {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  margin-bottom: 30px;
+}
+
+input[type="text"], #taskContent {
+  width: 100%;
+  background: transparent;
+  color: var(--text-main);
+  border: none;
+  outline: none;
+}
+
+input[type="text"] {
+  border-bottom: 2px solid var(--border-color);
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  padding: 10px 0;
+}
+
+.toolbar { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+
+.toolbar button, #fontPicker {
+  background: var(--toolbar-btn);
+  color: var(--text-main);
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toolbar button:hover, #fontPicker:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.95);
+}
+
+#taskContent {
+  min-height: 120px;
+  border: 1px solid var(--border-color);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+#addBtn {
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#addBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(98, 0, 238, 0.3);
+}
+
+.task-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  border-left: 5px solid var(--accent);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.task-card.completed {
+  opacity: 0.6;
+  border-left-color: var(--success);
+}
+
+.task-card.completed h3 {
+  text-decoration: line-through;
+}
+
+.task-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.done-btn { 
+  background: none; 
+  color: var(--success); 
+  border: 1px solid var(--success); 
+  padding: 5px 10px; 
+  border-radius: 4px; 
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.done-btn:hover {
+  background: var(--success);
+  color: white;
+}
+
+.del-btn { 
+  background: none; 
+  color: var(--danger); 
+  border: 1px solid var(--danger); 
+  padding: 5px 10px; 
+  border-radius: 4px; 
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.del-btn:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.dict-container {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 400px;
+  background: var(--card-bg);
+  border: 2px solid var(--accent);
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  z-index: 1000;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.stats {
+  margin-top: 20px;
+  padding: 10px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  opacity: 0.7;
+}
+
+#taskContent:empty:before {
+  content: attr(data-placeholder);
+  color: #999;
+}
